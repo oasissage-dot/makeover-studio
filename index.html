@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5"><meta name="description" content="A playful cartoon makeover studio. Create and save your own look.">
+<title>Little Glow Studio</title>
+<link rel="stylesheet" href="style.css?v=e0fc6e5c7e">
+<script defer src="studio.js?v=19dbd324b8"></script>
+</head>
+<body>
+<header class="header"><a href="#studio" class="brand"><span class="flower">✿</span><span>Little Glow <strong>Studio</strong></span></a><nav><a href="#studio">Makeover</a><a href="#gallery">Saved looks <span id="nav-count">0/16</span></a></nav></header>
+<main>
+<section class="intro" id="studio"><div><p class="eyebrow">YOUR BEAUTY STUDIO</p><h1>Make a little <em>magic.</em></h1><p>Choose a girl, mix colours and styles, then save your favourite creation.</p></div><button id="surprise" class="outline">✦ Surprise me</button></section>
+<section class="workbench">
+<div class="portrait-panel">
+<div class="portrait-top"><span><span class="live-dot"></span> LIVE PREVIEW</span><button type="button" id="reset" class="plain" title="Reset your look">↺ Reset look</button></div>
+<div class="mirror"><canvas id="portrait" width="720" height="920" aria-label="Live cartoon makeover preview" role="img"></canvas></div>
+<div class="portrait-bottom"><div><strong id="look-title">Chinese</strong><small id="look-details">Soft waves · Chocolate</small></div><button id="download" class="outline small" type="button" title="Download your look">↓ Picture</button></div>
+</div>
+<div class="palette-panel">
+<div class="palette-top"><h2>Style your girl</h2><p>Tap a choice to try it on.</p></div>
+<div id="categories" class="categories" role="tablist" aria-label="Makeover categories"></div>
+<div class="options-heading"><div><h3 id="category-title"></h3><p id="category-help"></p></div><button id="clear" class="outline small" hidden type="button">Remove</button></div>
+<div id="options" class="options" role="group" aria-label="Style choices"></div>
+</div>
+</section>
+<section class="save-area" aria-labelledby="save-title"><div><h2 id="save-title">Love this look?</h2><p>Save it in the shared gallery. Only the latest 16 looks are kept.</p></div>
+<form id="save-form"><label for="designer">Designer nickname</label><div class="save-controls"><input id="designer" maxlength="24" required placeholder="Your nickname" autocomplete="off"><button id="save" type="submit">♡ Save final look</button></div><small>Use a nickname, not your full name or other personal details.</small></form><p id="save-status" class="status" aria-live="polite"></p></section>
+<section id="gallery" class="gallery-section"><div class="gallery-header"><div><p class="eyebrow">YOUR COLLECTION</p><h2>The lookbook <span id="gallery-count">0/16</span></h2><p>Newest first · tap a saved look to try it on again.</p></div><button type="button" class="outline" id="refresh">↻ Refresh</button></div><p id="gallery-status" class="status" aria-live="polite">Loading looks…</p><div class="gallery-grid" id="gallery-grid" aria-label="16 saved look slots"></div></section>
+</main>
+<footer>Little Glow Studio <span>✧</span> A creative play space</footer>
+</body></html>
