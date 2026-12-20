@@ -51,13 +51,13 @@ const backdrops=[
  ["Blush pink","#f8d4e5"],["Lilac","#e1d5f8"],["Baby blue","#cde8f8"],["Mint green","#d2f0df"],["Butter yellow","#fff0b6"],["Peach","#ffddc8"],["Ivory","#fff7e7"],["Dusty rose","#e9b7c9"],
  ["Rose garden","garden"],["Enchanted forest","forest"],["Cherry blossom park","cherry"],["Tropical beach","beach"],["Ocean sunset","sunset"],["Starry night","stars"],["Moonlit garden","moon"],["Rainbow meadow","rainbow"],["Cloud kingdom","clouds"],["Mountain valley","mountains"],["Snowy village","snow"],["Autumn park","autumn"],["Butterfly garden","butterflies"],["Candy land","candy"],["Princess castle","castle"],["Flower shop","shop"],["Dreamy bedroom","bedroom"],["City skyline","city"],["Fairy lights","lights"],["Lily pond","pond"],["Underwater world","underwater"],["Outer space","space"]
 ];
-const ART_W=360,ART_H=640;
+const ART_W=360,ART_H=460,SCENE_H=640;
 function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function cloud(c,x,y,r,col="#fffaf7"){ellipse(c,x-r*.68,y+r*.15,r*.7,r*.35,col);ellipse(c,x,y-r*.13,r*.68,r*.51,col);ellipse(c,x+r*.65,y+r*.06,r*.67,r*.39,col);ellipse(c,x,y+r*.3,r*1.4,r*.28,col)}
 function hill(c,y,col,offset=0){path(c,`M0 ${y+12} Q${90+offset} ${y-90} 180 ${y-1} Q270 ${y-70} 360 ${y+12} V640 H0Z`,col)}
 function tree(c,x,y,s,kind="leaf"){const trunk=kind==="snow"?"#886775":"#8f6557";path(c,`M${x-7*s} ${y} L${x-4*s} ${y-105*s} L${x+4*s} ${y-105*s} L${x+9*s} ${y}Z`,trunk);if(kind==="snow"||kind==="pine"){for(let j=0;j<3;j++){let yy=y-50*s-j*40*s;path(c,`M${x} ${yy-85*s} L${x-45*s+j*5*s} ${yy} L${x+45*s-j*5*s} ${yy}Z`,kind==="snow"?"#a3c7c1":"#609a80");if(kind==="snow")line(c,`M${x-30*s} ${yy-25*s} L${x} ${yy-12*s} L${x+30*s} ${yy-25*s}`,"#fff9f7",5*s)}}else{const cols=kind==="cherry"?["#e6abc7","#f4c9df","#fbdceb"]:kind==="autumn"?["#e4a352","#d8875c","#f4c977"]:["#88b79a","#70a98d","#add0a0"];for(let k=0;k<8;k++){let a=k*Math.PI/4;ellipse(c,x+Math.cos(a)*31*s,y-120*s+Math.sin(a)*27*s,33*s,31*s,cols[k%3])}}}
 function drawBackdrop(c,id){
- const item=backdrops[id]||backdrops[0];if(id<8){rect(c,0,0,ART_W,ART_H,item[1]);return}
+ const item=backdrops[id]||backdrops[0];if(id<8){rect(c,0,0,ART_W,SCENE_H,item[1]);return}
  const kind=item[1];let sky=["#cdebf2","#f9e8d9"],ground="#a6c8a2";
  const palettes={garden:["#f9dce9","#fff2c9"],forest:["#b5d8bf","#e3efd0"],cherry:["#f7d9ec","#fff1db"],beach:["#9bdbed","#e9f8f5"],sunset:["#b39acb","#f8b3a5"],stars:["#4f4f83","#9c90bb"],moon:["#5c6297","#a4b0cd"],rainbow:["#b5dff3","#f8f3d4"],clouds:["#bac7fc","#fce6f4"],mountains:["#b5d7ed","#fff4d8"],snow:["#c1d5ef","#f5f1fc"],autumn:["#f5d0a3","#fff0cd"],butterflies:["#d8e8ae","#f9e4eb"],candy:["#f7c3dd","#ffe8c4"],castle:["#c8c3f2","#ffe5ef"],shop:["#f6d2dc","#fff3e3"],bedroom:["#dfc9ed","#fff1e9"],city:["#b4c4e9","#f4d6dd"],lights:["#776096","#c69bc1"],pond:["#addcdd","#e0f0cb"],underwater:["#60b8d5","#c5efdf"],space:["#39395e","#7775ac"]};sky=palettes[kind]||sky;
  rect(c,0,0,360,640,grad(c,0,0,0,640,[[0,sky[0]],[1,sky[1]]]));
@@ -80,19 +80,26 @@ function drawBackdrop(c,id){
  if(kind==="pond"){ellipse(c,180,522,198,96,"#79bdc9");for(let i=0;i<11;i++){let x=(i*77)%360,y=462+(i*29)%111;ellipse(c,x,y,16,8,"#83b892");flower(c,x,y-4,6,i%2?"#f1a6c8":"#fff3e1")}for(const x of [12,341])for(let j=0;j<4;j++)line(c,`M${x+j*3} 527 Q${x+j*4+7} ${467-j*8} ${x+j*4} ${433-j*8}`,"#679b7d",2)}
  if(kind==="underwater"){for(let i=0;i<21;i++)ellipse(c,(i*71)%360,31+(i*43)%580,3+i%8,3+i%8,null,"#ffffff88",1.8);for(const x of [15,38,309,340]){line(c,`M${x} 640 Q${x-25} 590 ${x} 542 T${x} 456`,"#64ad92",7);line(c,`M${x+5} 640 Q${x+24} 600 ${x+5} 562`,"#e49cc0",5)}for(let i=0;i<4;i++){let x=i%2?28:324,y=117+i*91;ellipse(c,x,y,13,7,accent[i]);path(c,`M${x-10} ${y} L${x-23} ${y-9} L${x-23} ${y+9}Z`,accent[i]);ellipse(c,x+6,y-1,1.5,1.5,dark)}}
 }
-function dressShape(shape){const top=["M106 345 Q109 380 180 406 Q251 380 254 345 L285 366 Q263 405 247 444","M110 345 Q127 394 180 409 Q233 394 250 345 Q282 345 290 378 Q286 418 250 411 L247 444","M121 345 L140 345 Q145 384 180 398 Q215 384 220 345 L239 345 L247 444","M109 353 Q125 393 180 398 Q235 393 251 353 L277 368 Q268 409 248 444","M105 346 Q124 394 180 409 Q236 394 255 346 Q278 349 294 378 L272 418 L247 444"][shape];const skirt=["Q251 493 300 582 Q180 625 60 582 Q109 493 113 444","Q245 493 286 562 Q180 600 74 562 Q115 493 113 444","Q246 500 263 575 Q180 602 97 575 Q114 500 113 444","Q260 494 307 555 Q289 609 180 595 Q71 609 53 555 Q100 494 113 444","Q261 503 322 587 Q180 637 38 587 Q99 503 113 444"][shape];const left=["Q97 405 75 366 L106 345","L110 411 Q74 418 70 378 Q78 345 110 345","L121 345","Q92 409 83 368 L109 353","L88 418 L66 378 Q82 349 105 346"][shape];return top+" "+skirt+" "+left+" Z"}
+// All clothing ends at the bottom of the original head-and-shoulders portrait.
+function neckline(shape){return [
+ "M115 342 Q129 396 180 414 Q231 396 245 342",
+ "M115 342 Q129 391 180 402 Q231 391 245 342",
+ "M122 342 L135 384 Q180 394 225 384 L238 342",
+ "M115 342 Q139 384 180 414 Q221 384 245 342",
+ "M115 342 Q133 386 155 389 Q180 379 205 389 Q227 386 245 342"
+ ][shape]}
+function dressShape(shape){const neck=neckline(shape);return neck+" Q280 351 312 369 Q345 389 343 460 H17 Q15 389 48 369 Q80 351 "+(shape===2?"122":"115")+" 342Z"}
 function drawDress(c,id){const [name,col,acc,pattern,shape]=dresses[id]||dresses[0],d=dressShape(shape);
- c.save();path(c,d,grad(c,75,345,285,600,[[0,shade(col,32)],[.5,col],[1,shade(col,-25)]]),shade(col,-50),2);c.clip(new Path2D(d));
- if(pattern==="satin"){for(let x=90;x<=270;x+=34)path(c,`M${x} 389 Q${x+25} 501 ${x+30} 610 L${x+8} 610 Q${x-5} 501 ${x} 389Z`,"#ffffff22")}
- else if(pattern==="gingham"){for(let x=32;x<340;x+=27)rect(c,x,340,12,280,acc+"55");for(let y=340;y<630;y+=27)rect(c,30,y,310,12,acc+"55")}
- else if(pattern==="stripes"){for(let y=354;y<630;y+=29)rect(c,30,y,310,9,acc+"bb")}
- else if(pattern==="waves"){for(let y=355;y<620;y+=27)line(c,`M20 ${y} Q70 ${y-18} 120 ${y} T220 ${y} T320 ${y} T420 ${y}`,acc,4)}
- else if(pattern==="lace"){for(let y=360;y<630;y+=24){for(let x=40;x<340;x+=22){ellipse(c,x,y,10,8,null,acc,1.5);ellipse(c,x+11,y+12,5,5,acc+"88")}}}
- else if(pattern==="rainbow"){for(let y=354;y<630;y+=25)rect(c,20,y,330,12,["#ffcad4","#ffebb0","#bde6d3","#b6d6f4","#dfc1f1"][Math.round((y-354)/25)%5])}
- else{for(let row=0;row<9;row++)for(let colIndex=0;colIndex<10;colIndex++){const x=34+colIndex*32+(row%2)*16,y=353+row*31,r=pattern==="dots"?3.8:6.5;if(pattern==="dots")ellipse(c,x,y,r,r,acc);else if(pattern==="sparkles")sparkle(c,x,y,r,acc);else if(pattern==="diamonds")path(c,`M${x} ${y-r} L${x+r} ${y} L${x} ${y+r} L${x-r} ${y}Z`,acc);else motif(c,({flowers:"flower",leaves:"leaf",hearts:"heart",gems:"gem",stars:"star",butterflies:"butterfly",bows:"bow"})[pattern],x,y,r,acc)}}
- c.restore();line(c,"M114 444 Q180 456 246 444",shade(col,-40),2);line(c,"M116 449 Q180 459 244 449",acc,4);
- for(const x of [127,233])line(c,`M${x} 458 Q${x+(x<180?-10:10)} 520 ${x+(x<180?-30:30)} ${shape===1?565:578}`,shade(col,-25),1.5);
- if(shape===1||shape===3)bow(c,180,449,15,acc);else if(shape===4)jewel(c,180,447,8,acc);else heart(c,180,447,7,acc);
+ c.save();path(c,d,grad(c,30,350,330,460,[[0,shade(col,30)],[.52,col],[1,shade(col,-20)]]),shade(col,-46),1.8);c.clip(new Path2D(d));
+ if(pattern==="satin"){for(let x=15;x<350;x+=38)path(c,`M${x} 348 Q${x+12} 400 ${x+20} 460 L${x+5} 460 Q${x-8} 400 ${x} 348Z`,"#ffffff25")}
+ else if(pattern==="gingham"){for(let x=0;x<360;x+=24)rect(c,x,340,11,125,acc+"66");for(let y=340;y<465;y+=24)rect(c,0,y,360,11,acc+"66")}
+ else if(pattern==="stripes"){for(let y=349;y<465;y+=21)rect(c,0,y,360,8,acc+"bb")}
+ else if(pattern==="waves"){for(let y=350;y<465;y+=22)line(c,`M0 ${y} Q45 ${y-17} 90 ${y} T180 ${y} T270 ${y} T360 ${y}`,acc,3)}
+ else if(pattern==="lace"){for(let y=354;y<465;y+=20)for(let x=5;x<360;x+=20){ellipse(c,x,y,9,7,null,acc,1.4);ellipse(c,x+10,y+10,4.5,4.5,acc+"88")}}
+ else if(pattern==="rainbow"){for(let y=350;y<465;y+=18)rect(c,0,y,360,12,["#ffcad4","#ffebb0","#bde6d3","#b6d6f4","#dfc1f1"][Math.round((y-350)/18)%5])}
+ else{for(let row=0;row<5;row++)for(let i=0;i<12;i++){const x=8+i*31+(row%2)*15,y=352+row*26,r=pattern==="dots"?3.8:6.5;if(pattern==="dots")ellipse(c,x,y,r,r,acc);else if(pattern==="sparkles")sparkle(c,x,y,r,acc);else if(pattern==="diamonds")path(c,`M${x} ${y-r} L${x+r} ${y} L${x} ${y+r} L${x-r} ${y}Z`,acc);else motif(c,({flowers:"flower",leaves:"leaf",hearts:"heart",gems:"gem",stars:"star",butterflies:"butterfly",bows:"bow"})[pattern],x,y,r,acc)}}
+ c.restore();line(c,neckline(shape),acc,4);for(const x of [76,284])line(c,`M${x} 377 Q${x+(x<180?-13:13)} 409 ${x+(x<180?-15:15)} 459`,shade(col,-25),1.2);
+ if(shape===1||shape===3)bow(c,180,422,11,acc);else if(shape===4)jewel(c,180,411,6,acc);
 }
 
 const defaultLook={face:0,hair:2,hair_color:1,shadow:0,lipstick:0,earrings:0,glitter:0,accessory:0,necklace:0,dress:0,background:0};
@@ -169,11 +176,8 @@ function drawHairFront(c,h,col){const out=shade(col,-48),g=grad(c,92,43,260,180,
  if(h===23)line(c,"M150 52 Q180 42 210 52",pink,5);
 }
 function drawFace(c,look){let f=faces[look.face],sk=f.skin,s=f.shade;
- // Shoulders, collar, neck.
- // A chibi dress-up silhouette, with arms and shoes behind the clothing.
- const skinGrad=grad(c,92,300,265,510,[[0,s],[.32,sk],[1,shade(sk,10)]]);
- path(c,"M128 292 Q132 324 110 341 Q83 341 70 374 Q56 412 48 459 Q47 478 58 482 Q69 486 76 465 L109 403 L119 475 H241 L251 403 L284 465 Q291 486 302 482 Q313 478 312 459 Q304 412 290 374 Q277 341 250 341 Q228 324 232 292Z",skinGrad,shade(s,-25),1.8);
- for(const x of [151,209]){path(c,`M${x-13} 560 L${x+13} 560 L${x+10} 614 Q${x} 624 ${x-10} 614Z`,skinGrad,shade(s,-25),1.4);ellipse(c,x,620,21,10,shade(dresses[look.dress][1],-42),shade(dresses[look.dress][1],-70),1.4);line(c,`M${x-10} 616 Q${x} 607 ${x+12} 616`,dresses[look.dress][2],2)}
+ // Original close-up shoulders, collar and neck.
+ path(c,"M128 292 Q132 326 100 341 Q52 349 29 393 Q17 425 17 460 H343 Q343 425 331 393 Q308 349 260 341 Q228 326 232 292Z",grad(c,160,290,185,453,[[0,s],[.35,sk],[1,shade(sk,12)]]),shade(s,-25),1.8);
  drawDress(c,look.dress);
  for(const x of [79,281]){ellipse(c,x,191,19,31,sk,shade(s,-27),1.8);ellipse(c,x,193,10,19,s);ellipse(c,x,193,6,12,sk)}
  const jaw=f.jaw;
@@ -221,7 +225,7 @@ function drawNecklace(c,id){if(id<0)return;const col=accent[id%8],metal=id===2?s
  const kind=({5:"heart",6:"star",7:"moon",8:"gem",9:"flower",10:"butterfly",11:"rainbow",12:"pearl",13:"gem",14:"gem",15:"gem",17:"heart",18:"bow",21:"cherry"})[id];let color=id===13?"#d95272":id===14?blue:id===15?mint:id===17?gold:col;motif(c,kind,180,365,11,color);
 }
 function validLook(raw){const out={};for(const cat of categories){const lo=cat.clear?-1:0,hi=(cat.names||cat.palette).length-1,v=(cat.key==="dress"||cat.key==="background")&&raw[cat.key]===undefined?0:raw[cat.key];if(!Number.isInteger(v)||v<lo||v>hi)return null;out[cat.key]=v}return out}
-function draw(canvas,look,mode="full"){const c=canvas.getContext("2d");const artHeight=mode==="thumb"?335:ART_H;const scale=Math.min(canvas.width/ART_W,canvas.height/artHeight);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.setTransform(scale,0,0,scale,(canvas.width-ART_W*scale)/2,(canvas.height-artHeight*scale)/2);c.lineJoin="round";c.lineCap="round";drawBackdrop(c,look.background);
+function draw(canvas,look,mode="full"){const c=canvas.getContext("2d");const artHeight=mode==="thumb"?335:ART_H;const scale=Math.min(canvas.width/ART_W,canvas.height/artHeight);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.setTransform(scale,0,0,scale,(canvas.width-ART_W*scale)/2,(canvas.height-artHeight*scale)/2);c.lineJoin="round";c.lineCap="round";c.save();c.scale(1,ART_H/SCENE_H);drawBackdrop(c,look.background);c.restore();
  const hc=hairColors[look.hair_color][1];drawHairBack(c,look.hair,hc);drawFace(c,look);drawHairFront(c,look.hair,hc);drawGlitter(c,look.glitter);drawEarring(c,look.earrings,79,214);drawEarring(c,look.earrings,281,214);drawNecklace(c,look.necklace);drawAccessory(c,look.accessory);
 }
 
@@ -240,7 +244,7 @@ function renderPreview(){draw($("portrait"),look);$("look-title").textContent=fa
 function renderTabs(){const nav=$("categories");nav.replaceChildren();for(const cat of categories){let b=make("button","category");b.type="button";b.role="tab";b.setAttribute("aria-selected",String(current===cat.key));b.setAttribute("aria-controls","options");b.append(make("span","",cat.icon),make("span","",cat.label));b.onclick=()=>{current=cat.key;renderTabs();renderOptions()};nav.append(b)}}
 function optionArt(canvas,cat,index){
  const preview={...look,[cat.key]:index},c=canvas.getContext("2d");
- if(cat.key==="dress"){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);const scale=.42;c.setTransform(scale,0,0,scale,(canvas.width-360*scale)/2,-130);drawDress(c,index);return}
+ if(cat.key==="dress"){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);const scale=canvas.width/360;c.setTransform(scale,0,0,scale,0,(canvas.height-120*scale)/2-340*scale);drawDress(c,index);return}
  if(cat.key==="background"){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.setTransform(canvas.width/360,0,0,canvas.height/640,0,0);drawBackdrop(c,index);return}
  if(cat.key==="earrings"||cat.key==="necklace"||cat.key==="accessory"||cat.key==="glitter"){
   c.clearRect(0,0,canvas.width,canvas.height);
@@ -264,10 +268,10 @@ function renderAll(){renderPreview();renderTabs();renderOptions()}
 $("clear").onclick=()=>{const cat=activeCategory();if(!cat.clear)return;look[cat.key]=-1;renderPreview();renderOptions()};
 $("reset").onclick=()=>{look={...defaultLook};current="face";renderAll();$("save-status").textContent=""};
 $("surprise").onclick=()=>{for(const cat of categories)look[cat.key]=Math.floor(Math.random()*(cat.names||cat.palette).length);renderAll()};
-$("download").onclick=()=>{const pic=document.createElement("canvas");pic.width=720;pic.height=1280;const c=pic.getContext("2d");draw(pic,look);c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="destination-over";c.fillStyle="#fce8f2";c.fillRect(0,0,pic.width,pic.height);pic.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="little-glow-look.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},"image/png")};
+$("download").onclick=()=>{const pic=document.createElement("canvas");pic.width=720;pic.height=920;const c=pic.getContext("2d");draw(pic,look);c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="destination-over";c.fillStyle="#fce8f2";c.fillRect(0,0,pic.width,pic.height);pic.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="little-glow-look.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},"image/png")};
 function renderGallery(rows){const grid=$("gallery-grid");grid.replaceChildren();const safe=rows.map(row=>({row,look:validLook(row)})).filter(x=>x.look).slice(0,gallerySlots);
  for(let i=0;i<gallerySlots;i++){if(!safe[i]){const el=make("div","gallery-card empty");el.append(make("span","empty-mark","✧"),make("small","","Empty"));grid.append(el);continue}
-  const {row,look:record}=safe[i],b=make("button","gallery-card");b.type="button";const pic=make("canvas");pic.width=360;pic.height=640;pic.setAttribute("aria-hidden","true");draw(pic,record);const day=Number.isFinite(Date.parse(row.created_at))?dateFormat.format(new Date(row.created_at)):"Unknown date";b.append(pic,make("strong","",String(row.designer)),make("small","",day));b.setAttribute("aria-label",String(row.designer)+" · "+day+" · Try this look");b.onclick=()=>{look={...record};current="face";renderAll();document.getElementById("studio").scrollIntoView({behavior:"smooth"});$("save-status").textContent=""};grid.append(b)
+  const {row,look:record}=safe[i],b=make("button","gallery-card");b.type="button";const pic=make("canvas");pic.width=360;pic.height=460;pic.setAttribute("aria-hidden","true");draw(pic,record);const day=Number.isFinite(Date.parse(row.created_at))?dateFormat.format(new Date(row.created_at)):"Unknown date";b.append(pic,make("strong","",String(row.designer)),make("small","",day));b.setAttribute("aria-label",String(row.designer)+" · "+day+" · Try this look");b.onclick=()=>{look={...record};current="face";renderAll();document.getElementById("studio").scrollIntoView({behavior:"smooth"});$("save-status").textContent=""};grid.append(b)
  }
  $("gallery-count").textContent=safe.length+"/16";$("nav-count").textContent=safe.length+"/16";
 }
