@@ -15,6 +15,41 @@ const earringNames=["Pearl studs","Rose studs","Star studs","Heart studs","Diamo
 const glitterNames=["Star freckles","Tiny hearts","Moonbeam","Rainbow dots","Butterfly kisses","Golden sparks","Pearl freckles","Flower cheeks","Crystal twinkles","Galaxy stars"];
 const accessoryNames=["Pink ribbon","Lavender ribbon","Blue ribbon","Pearl headband","Gold headband","Flower crown","Daisy clip","Rose clip","Star clip","Heart clip","Moon clip","Butterfly clip","Crystal tiara","Princess crown","Rainbow barrette","Cherry clip","Pearl barrette","Leaf clip","Double bows","Bunny ears","Cat ears","Lotus clip","Sparkle comb","Velvet headband"];
 const necklaceNames=["Pearl strand","Gold chain","Silver chain","Rose choker","Lavender choker","Heart pendant","Star pendant","Moon pendant","Diamond pendant","Flower pendant","Butterfly pendant","Rainbow pendant","Pearl drop","Ruby drop","Sapphire drop","Emerald drop","Crystal collar","Gold locket","Bow necklace","Double pearls","Golden leaves","Cherry necklace","Pink gems","Royal jewels"];
+// Append new options without renumbering existing saved designs.
+const originalFaces=faces.slice();
+const faceVariations=[
+ ["Soft glow",10,-2,1,"#83604a",11],
+ ["Rosy",3,4,2,"#795346",7],
+ ["Bright eyes",-5,0,3,"#534044",14],
+ ["Sun-kissed",-13,5,4,"#674a31",10],
+ ["Sweet smile",6,-4,0,"#77565d",9]
+];
+for(const [name,tone,jaw,eye,iris,eyeShape] of faceVariations)
+ for(const base of originalFaces)
+  faces.push({...base,name:base.name+" · "+name,skin:shade(base.skin,tone),shade:shade(base.shade,tone),jaw:jaw+base.jaw,eye,iris:base.eye===1?shade(base.iris,tone):shade(iris,tone),eyeShape});
+hairstyles.push("Curtain bangs","Bubble ponytails","Side bun","Asymmetric bob","Sleek swept back","Long fishtail");
+hairColors.push(
+ ["Espresso","#35262a"],["Mocha","#765044"],["Dark auburn","#72352f"],["Cinnamon","#a76039"],["Caramel","#bd8b57"],
+ ["Champagne blonde","#e9d3a2"],["Platinum","#f8e8cf"],["Ash brown","#93877c"],["Silver grey","#b8b9c5"],["Slate","#6e7080"],
+ ["Strawberry blonde","#e6ae88"],["Coral pink","#ef958d"],["Fuchsia","#b84391"],["Magenta","#98417b"],["Lilac mist","#cfc3ef"],
+ ["Indigo","#514f9c"],["Periwinkle","#8999e4"],["Turquoise","#47a7bf"],["Emerald","#3f9878"],["Peacock teal","#235e70"]
+);
+shadows.push(
+ ["Cream","#f0d9bc"],["Vanilla","#f5e5b2"],["Apricot","#ecab80"],["Rose gold","#c79892"],["Bronze","#ad7c51"],
+ ["Copper","#b86844"],["Cocoa","#875347"],["Taupe","#968077"],["Espresso","#6f504b"],["Bubblegum","#edadd1"],
+ ["Fuchsia","#ce5ba3"],["Mulberry","#8c527c"],["Periwinkle","#929de8"],["Indigo","#6668b2"],["Turquoise","#52c1d0"],
+ ["Teal","#3b9e9f"],["Jade","#59a985"],["Lime","#b8cf70"],["Pearl","#f5f0ed"],["Charcoal","#6d6c83"]
+);
+lipsticks.push(
+ ["Ballet pink","#f4a6bd"],["Bubblegum","#ee87c4"],["Dusty pink","#c68e9f"],["Fuchsia","#d34a96"],["Magenta","#b53c81"],
+ ["Raspberry","#c94675"],["Cranberry","#a83b58"],["Wine","#77334b"],["Crimson","#b32b44"],["Scarlet","#e34340"],
+ ["Tomato","#ee694b"],["Tangerine","#f19553"],["Apricot","#e9b18e"],["Terracotta","#bd7359"],["Cinnamon","#9f5e4e"],
+ ["Chocolate","#825449"],["Mocha","#9a7269"],["Sand nude","#cea58e"],["Lilac","#c28acb"],["Amethyst","#925caa"]
+);
+earringNames.push("Aquamarine halos","Double hearts","Sunflower hoops","Golden comet","Pearl cascade","Emerald fans");
+glitterNames.push("Confetti cheeks","Rose crystals","Tiny rainbows","Silver moons","Daisy trail","Golden hearts","Pink stardust","Ocean gems","Purple butterflies","Mint sparkles","Sunshine dots","Blossom arc","Candy hearts","Diamond dust","Little crowns","Blue stars","Peach freckles","Frost snowflakes","Rainbow swirls","Celestial trio");
+accessoryNames.push("Sunflower band","Rainbow bow","Sapphire comb","Gemstone clips","Pearl tiara","Fairy wings");
+necklaceNames.push("Aquamarine teardrop","Triple hearts","Sunflower garland","Silver star chain","Emerald collar","Moon and stars");
 const dresses=[
  ["Lavender satin","#c6a0e7","#f8dcff","satin",0],
  ["Rose petal","#ee92b5","#ffe5f0","flowers",1],
@@ -105,15 +140,15 @@ function drawDress(c,id){const [name,col,acc,pattern,shape]=dresses[id]||dresses
 const defaultLook={face:0,hair:2,hair_color:1,shadow:0,lipstick:0,earrings:0,glitter:0,accessory:0,necklace:0,dress:0,background:0};
 const fields=Object.keys(defaultLook);
 const categories=[
- {key:"face",title:"Choose a face",label:"Face",icon:"☺",names:faces.map(f=>f.name),help:"Five cartoon characters. Every style works on every face."},
- {key:"hair",title:"Hairstyles",label:"Hair style",icon:"❦",names:hairstyles,help:"Choose from 24 cuts and styles."},
- {key:"hair_color",title:"Hair colour",label:"Hair colour",icon:"🌈",palette:hairColors,help:"Ten colours for any hairstyle."},
- {key:"shadow",title:"Eye shadow",label:"Eye shadow",icon:"✦",palette:shadows,help:"A little colour above the eyes.",clear:true},
- {key:"lipstick",title:"Lipstick",label:"Lipstick",icon:"💄",palette:lipsticks,help:"Try ten lovely shades.",clear:true},
- {key:"earrings",title:"Earrings",label:"Earrings",icon:"◇",names:earringNames,help:"24 matching pairs.",clear:true},
- {key:"glitter",title:"Face glitter",label:"Glitter",icon:"✨",names:glitterNames,help:"10 sparkling cheek designs.",clear:true},
- {key:"accessory",title:"Hair accessories",label:"Hair accessories",icon:"🎀",names:accessoryNames,help:"24 crowns, clips, bows and more.",clear:true},
- {key:"necklace",title:"Necklaces",label:"Necklaces",icon:"♧",names:necklaceNames,help:"24 pieces of jewellery for the neck.",clear:true},
+ {key:"face",title:"Choose a face",label:"Face",icon:"☺",names:faces.map(f=>f.name),help:"30 faces: six variations of each original face type."},
+ {key:"hair",title:"Hairstyles",label:"Hair style",icon:"❦",names:hairstyles,help:"Choose from 30 cuts and styles."},
+ {key:"hair_color",title:"Hair colour",label:"Hair colour",icon:"🌈",palette:hairColors,help:"30 colours for any hairstyle."},
+ {key:"shadow",title:"Eye shadow",label:"Eye shadow",icon:"✦",palette:shadows,help:"30 eye shadow colours.",clear:true},
+ {key:"lipstick",title:"Lipstick",label:"Lipstick",icon:"💄",palette:lipsticks,help:"Try 30 lovely shades.",clear:true},
+ {key:"earrings",title:"Earrings",label:"Earrings",icon:"◇",names:earringNames,help:"30 matching pairs.",clear:true},
+ {key:"glitter",title:"Face glitter",label:"Glitter",icon:"✨",names:glitterNames,help:"30 sparkling cheek designs.",clear:true},
+ {key:"accessory",title:"Hair accessories",label:"Hair accessories",icon:"🎀",names:accessoryNames,help:"30 crowns, clips, bows and more.",clear:true},
+ {key:"necklace",title:"Necklaces",label:"Necklaces",icon:"♧",names:necklaceNames,help:"30 pieces of jewellery for the neck.",clear:true},
  {key:"dress",title:"Dresses",label:"Dress",icon:"👗",names:dresses.map(x=>x[0]),help:"30 different colours, prints and dress styles."},
  {key:"background",title:"Backgrounds",label:"Background",icon:"🖼️",names:backdrops.map(x=>x[0]),help:"8 plain colours and 22 illustrated scenes."}
 ];
@@ -145,23 +180,29 @@ const backPaths={
  up:"M76 169 Q60 94 112 57 Q180 19 248 57 Q300 94 284 169 L272 219 L88 219Z"
 };
 function braid(c,x,y,len,col,side=1){let outline=shade(col,-55),g=grad(c,x-16,y,x+16,y,[[0,outline],[.4,shade(col,25)],[1,col]]);for(let k=0;k<8;k++){let yy=y+k*len/8,xx=x+side*(k*k*.15);ellipse(c,xx-7,yy,14,13,g,outline,1,-.65);ellipse(c,xx+7,yy+5,14,13,g,outline,1,.65)}ellipse(c,x+side*7,y+len,11,4,pink,shade(pink,-30));path(c,`M${x+side*7-10} ${y+len} Q${x+side*7+13} ${y+len+17} ${x+side*7} ${y+len+25} Q${x+side*7-13} ${y+len+17} ${x+side*7-10} ${y+len}Z`,col,outline)}
-function drawHairBack(c,h,col){const outline=shade(col,-50),g=grad(c,55,50,310,365,[[0,shade(col,22)],[.5,col],[1,outline]]);let type=["long","long","wave","wave","bob","bob","short","short","up","up","up","up","up","up","up","up","up","long","lob","long","wave","up","lob","up"][h];
+function drawHairBack(c,h,col){const outline=shade(col,-50),g=grad(c,55,50,310,365,[[0,shade(col,22)],[.5,col],[1,outline]]);let type=["long","long","wave","wave","bob","bob","short","short","up","up","up","up","up","up","up","up","up","long","lob","long","wave","up","lob","up","long","up","up","bob","up","long"][h];
+ if(h===25){for(const side of [-1,1]){let x=180+side*111;for(let i=0;i<4;i++){ellipse(c,x+side*i*4,151+i*49,26-i*3,29-i*2,g,outline,1.8);if(i<3)ellipse(c,x+side*(i*4+2),177+i*49,13-i*2,4,pink)}}}
+ if(h===26){ellipse(c,77,195,49,45,g,outline,2);for(let i=0;i<4;i++)ellipse(c,77,195,34-i*7,33-i*7,null,shade(col,30),1.3)}
  if(h===8||h===9){path(c,h===8?"M227 74 Q316 6 329 116 Q345 172 308 259 Q315 182 274 171 L229 145Z":"M239 158 Q335 177 317 267 Q303 325 271 347 Q286 269 245 230Z",g,outline,2)}
  if(h===10){for(const x of [72,288]){path(c,`M${x} 117 Q${x+(x<180?-70:70)} 130 ${x+(x<180?-34:34)} 265 Q${x} 316 ${x+(x<180?22:-22)} 221Z`,g,outline,2)}}
  if(h===11||h===23)ellipse(c,180,h===11?44:32,h===11?54:35,h===11?42:31,g,outline,2);
  if(h===12){ellipse(c,105,52,43,41,g,outline,2);ellipse(c,255,52,43,41,g,outline,2)}
  if(h===13)ellipse(c,253,208,44,42,g,outline,2);
  if(h===21||h===3||h===20){const r=h===21?39:h===3?31:22;for(let i=0;i<22;i++){const a=i*Math.PI*2/22,xx=180+Math.cos(a)*(h===21?112:102),yy=147+Math.sin(a)*(h===21?101:115);ellipse(c,xx,yy,r,r*.9,g,outline,1.3)}}
- path(c,h===5?"M72 173 Q55 91 110 55 Q180 19 250 55 Q305 91 288 173 L277 221 Q251 244 230 228 L130 228 Q109 244 83 221Z":backPaths[type],g,outline,2);
+ path(c,h===27?"M70 174 Q55 93 107 54 Q180 14 253 54 Q305 93 290 174 L306 329 Q278 347 234 316 L130 257 Q90 279 75 240Z":h===5?"M72 173 Q55 91 110 55 Q180 19 250 55 Q305 91 288 173 L277 221 Q251 244 230 228 L130 228 Q109 244 83 221Z":backPaths[type],g,outline,2);
  if(h===2||h===3||h===20){for(const x of [73,87,101,259,273,287])line(c,`M${x} 168 Q${x-13} 205 ${x+7} 234 T${x} 289 T${x-3} 347`,shade(col,27),2.2)}
  else if(type==="long"||type==="lob"||type==="bob"){let bottom=type==="long"?340:type==="lob"?296:250;for(const x of [81,95,106,254,265,279])line(c,`M${x} 156 Q${x-10} 217 ${x} ${bottom}`,shade(col,24),2)}
  if(h===15){braid(c,83,174,151,col,-1);braid(c,277,174,151,col,1)}
  if(h===16)braid(c,273,169,170,col,1);
+ if(h===29){braid(c,279,181,174,col,1);braid(c,267,184,172,col,1)}
  if(h===22)for(const xx of [76,96,116,244,264,284])braid(c,xx,170,112,col,xx<180?-1:1);
 }
 function drawHairFront(c,h,col){const out=shade(col,-48),g=grad(c,92,43,260,180,[[0,shade(col,37)],[.3,shade(col,12)],[.72,col],[1,shade(col,-20)]]);
  let d;
- if([0,2,3,10,14,15,16,17,18,20,21,22].includes(h))d="M77 181 Q53 108 99 65 Q134 34 180 41 Q226 34 261 65 Q307 108 283 181 Q271 137 246 110 Q212 100 180 73 Q151 104 114 113 Q89 143 77 181Z";
+ if(h===24)d="M75 180 Q51 91 106 56 Q180 14 254 56 Q308 93 285 180 L269 214 Q281 153 234 118 Q200 95 180 74 Q160 95 126 118 Q79 153 91 214Z";
+ else if(h===28)d="M76 180 Q49 90 116 52 Q180 20 244 52 Q311 90 284 180 Q269 153 266 117 Q180 54 94 117 Q91 153 76 180Z";
+ else if(h===27)d="M77 180 Q54 99 104 59 Q186 14 249 58 Q308 94 285 181 L277 247 Q254 204 244 116 Q162 144 119 112 L89 178Z";
+ else if([0,2,3,10,14,15,16,17,18,20,21,22,25,29].includes(h))d="M77 181 Q53 108 99 65 Q134 34 180 41 Q226 34 261 65 Q307 108 283 181 Q271 137 246 110 Q212 100 180 73 Q151 104 114 113 Q89 143 77 181Z";
  else if([1,7,8,9,13].includes(h))d="M76 181 Q52 96 102 58 Q150 21 211 45 Q275 43 291 114 Q296 151 281 181 Q271 126 241 96 Q206 143 130 123 Q91 136 76 181Z";
  else if([4,5,19].includes(h))d="M75 180 Q52 105 101 61 Q180 12 259 61 Q308 105 285 180 L269 154 Q260 128 257 116 Q245 131 229 125 Q214 137 196 126 Q179 139 162 124 Q143 138 128 125 Q109 135 99 117 Q85 152 75 180Z";
  else d="M76 181 Q58 106 101 60 Q161 16 224 43 Q279 53 289 121 Q294 156 281 181 Q274 130 249 103 Q200 75 156 103 Q118 98 91 140Z";
@@ -185,7 +226,7 @@ function drawFace(c,look){let f=faces[look.face],sk=f.skin,s=f.shade;
  ellipse(c,124,234,28,14,grad(c,96,227,152,241,[[0,"#e28e8b00"],[.55,shade(sk,-30)],[1,"#e28e8b00"]]),null,1,-.14);ellipse(c,236,234,28,14,grad(c,208,227,264,241,[[0,"#e28e8b00"],[.55,shade(sk,-30)],[1,"#e28e8b00"]]),null,1,.14);
  // Eyebrows and makeup, large expressive cartoon eyes.
  for(const x of [132,228]){
-  let shape=f.eye===0?7:f.eye===4?13:10;
+  let shape=f.eyeShape??(f.eye===0?7:f.eye===4?13:10);
   line(c,`M${x-28} 151 Q${x} ${132-shape*.15} ${x+28} 151`,f.brow,4.1);
   if(look.shadow>=0){let cc=shadows[look.shadow][1];path(c,`M${x-32} 185 Q${x-26} 151 ${x} 153 Q${x+27} 151 ${x+32} 185 Q${x} 166 ${x-32} 185Z`,grad(c,x,151,x,185,[[0,shade(cc,28)],[.65,cc],[1,shade(cc,-8)]]));for(let i=0;i<4;i++)sparkle(c,x-18+i*12,160+Math.abs(i-1.5)*3,1.9,"#fff4e4")}
   const y=190,ry=shape+9;
@@ -199,15 +240,53 @@ function drawFace(c,look){let f=faces[look.face],sk=f.skin,s=f.shade;
  path(c,"M155 260 Q166 252 176 255 Q180 258 184 255 Q194 252 205 260 Q192 278 180 279 Q168 278 155 260Z",grad(c,180,254,180,279,[[0,shade(lip,-23)],[.5,lip],[1,shade(lip,22)]]),shade(lip,-35),1.2);
  line(c,"M156 261 Q179 268 204 261",shade(lip,-55),1.1);line(c,"M174 271 Q180 273 188 269",shade(lip,65),2);
 }
-function drawEarring(c,id,x,y){if(id<0)return;let col=accent[id%accent.length];if(id<8){motif(c,["pearl","flower","star","heart","gem","moon","flower","butterfly"][id],x,y,8,id===2||id===5?gold:col);return}
+function drawEarring(c,id,x,y){if(id<0)return;let col=accent[id%accent.length];
+ if(id>=24){pearl(c,x,y,3.7);
+  if(id===24){ellipse(c,x,y+14,10,13,null,silver,2.7);jewel(c,x,y+14,7,"#62ccd4")}
+  else if(id===25){heart(c,x,y+9,6,pink);heart(c,x,y+21,9,"#d95f93")}
+  else if(id===26){ellipse(c,x,y+12,10,13,null,gold,2.3);flower(c,x,y+23,8,"#f8d36a")}
+  else if(id===27){line(c,`M${x} ${y+4} Q${x-5} ${y+14} ${x} ${y+23}`,gold,3);star(c,x,y+23,9,gold)}
+  else if(id===28){for(let i=0;i<3;i++)pearl(c,x+(i%2?2:-2),y+9+i*7,4.8)}
+  else{for(let i=-1;i<=1;i++)jewel(c,x+i*7,y+19-Math.abs(i)*3,6,"#4cc796")}
+  return;
+ }if(id<8){motif(c,["pearl","flower","star","heart","gem","moon","flower","butterfly"][id],x,y,8,id===2||id===5?gold:col);return}
  if(id<11){ellipse(c,x,y+13,9,15,null,[gold,silver,pink][id-8],3.8);pearl(c,x,y,3.6);return}
  pearl(c,x,y,3.5);line(c,`M${x} ${y+3} L${x} ${y+14}`,gold,2);
  if(id===18){for(let i=-2;i<=2;i++)line(c,`M${x} ${y+9} L${x+i*3} ${y+26-Math.abs(i)*2}`,col,2.6);return}
  if(id===19){for(let i=-1;i<=1;i++)jewel(c,x+i*7,y+18+Math.abs(i)*-4,5,lavender);return}
  motif(c,["gem","pearl","heart","star","moon","flower","butterfly","leaf","gem","rainbow","bow","leaf","cherry"][id-11],x,y+21,10,col);
 }
-function drawGlitter(c,id){if(id<0)return;for(const side of [-1,1])for(let i=0;i<5;i++){let x=180+side*(48+i*7),y=225+Math.sin(i*1.5)*5+Math.abs(i-2)*1.5,r=i===2?5:2.7,col=[gold,pink,lavender,mint,white][(i+id)%5];if(id===0||id===9)star(c,x,y,r,id===9?col:white);else if(id===1)heart(c,x,y,r,pink);else if(id===2)moon(c,x,y,r,white);else if(id===3)ellipse(c,x,y,r,r,col);else if(id===4)butterfly(c,x,y,r,col);else if(id===5||id===8)sparkle(c,x,y,r+1,id===5?gold:white);else if(id===6)pearl(c,x,y,r);else flower(c,x,y,r,pink)}}
+function drawGlitter(c,id){if(id<0)return;
+ if(id>=10){
+ const spec=[
+ ["confetti","#f3a7d9",6,"arc"],["gem","#e9a1c6",4,"line"],["rainbow","#e4b2e6",3,"arc"],["moon","#f5eefb",4,"line"],
+ ["flower","#fff3ba",5,"arc"],["heart","#f7d77a",5,"line"],["sparkle","#ff9ed3",7,"arc"],["gem","#78d7e8",4,"cluster"],
+ ["butterfly","#bf99ec",3,"arc"],["sparkle","#b6f5d5",5,"line"],["dot","#ffcf65",7,"cluster"],["flower","#fbc5d7",6,"arc"],
+ ["heart","#f2a9d1",4,"cluster"],["gem","#ffffff",7,"line"],["crown","#f1d580",3,"line"],["star","#9acbfd",5,"arc"],
+ ["dot","#f2b49b",8,"cluster"],["snow","#e3f8ff",3,"line"],["swirl","#d0b7ec",4,"arc"],["celestial","#ffedae",3,"cluster"]
+ ][id-10];
+ const [kind,col,count,layout]=spec;
+ for(const side of [-1,1])for(let i=0;i<count;i++){let t=count===1?0:i/(count-1),x=180+side*(37+t*42),y=layout==="arc"?225+Math.sin(t*Math.PI)*12:layout==="cluster"?227+Math.sin(i*2.3)*9:229+t*6,r=count<=3?6:count<=5?4.6:2.8;
+  if(kind==="confetti")motif(c,["heart","star","gem","flower"][i%4],x,y,r,accent[i%8]);
+  else if(kind==="dot")ellipse(c,x,y,r,r,col);
+  else if(kind==="sparkle")sparkle(c,x,y,r+2,col);
+  else if(kind==="snow"){for(let a=0;a<6;a++)line(c,`M${x} ${y} L${x+Math.cos(a*Math.PI/3)*r} ${y+Math.sin(a*Math.PI/3)*r}`,col,1.4)}
+  else if(kind==="crown")path(c,`M${x-r} ${y+r/2} L${x-r} ${y-r} L${x-r/3} ${y} L${x} ${y-r*1.4} L${x+r/3} ${y} L${x+r} ${y-r} L${x+r} ${y+r/2}Z`,col);
+  else if(kind==="swirl")motif(c,"rainbow",x,y,r+1,accent[i%8]);
+  else if(kind==="celestial")motif(c,["star","moon","gem"][i%3],x,y,r,col);
+  else motif(c,kind,x,y,r,col);
+ }return;
+ }for(const side of [-1,1])for(let i=0;i<5;i++){let x=180+side*(48+i*7),y=225+Math.sin(i*1.5)*5+Math.abs(i-2)*1.5,r=i===2?5:2.7,col=[gold,pink,lavender,mint,white][(i+id)%5];if(id===0||id===9)star(c,x,y,r,id===9?col:white);else if(id===1)heart(c,x,y,r,pink);else if(id===2)moon(c,x,y,r,white);else if(id===3)ellipse(c,x,y,r,r,col);else if(id===4)butterfly(c,x,y,r,col);else if(id===5||id===8)sparkle(c,x,y,r+1,id===5?gold:white);else if(id===6)pearl(c,x,y,r);else flower(c,x,y,r,pink)}}
 function drawAccessory(c,id){if(id<0)return;const x=245,y=86,col=accent[id%8];
+ if(id>=24){
+  if(id===24){line(c,"M91 116 Q180 19 269 116",mint,5);for(let i=0;i<6;i++){let a=Math.PI+i*Math.PI/5;flower(c,180+Math.cos(a)*88,107+Math.sin(a)*63,12,"#f7c54e","#966038")}}
+  else if(id===25){bow(c,242,72,27,"#e8a7d3");for(let i=0;i<5;i++)line(c,`M${223+i*9} ${67+(i%2)*7} l4 9`,accent[i],3)}
+  else if(id===26){line(c,"M226 69 L267 96",silver,7);for(let i=0;i<5;i++)jewel(c,229+i*9,70+i*5,6,"#6894d8")}
+  else if(id===27){for(let i=0;i<3;i++){line(c,`M${229+i*10} ${65+i*9} l23 10`,gold,3);jewel(c,239+i*10,69+i*9,7,accent[i])}}
+  else if(id===28){path(c,"M120 65 Q145 32 180 18 Q215 32 240 65 Q180 52 120 65Z",silver,"#a9a2c1",1.7);for(let i=-3;i<=3;i++)pearl(c,180+i*15,28+Math.abs(i)*9,6)}
+  else{butterfly(c,114,72,22,"#9adadd");butterfly(c,246,72,22,"#e3a6e8");sparkle(c,180,52,9,white)}
+  return;
+ }
  if(id<3){bow(c,242,72,21,[pink,lavender,blue][id]);return}
  if(id===3||id===4||id===23){line(c,"M85 119 Q101 44 180 42 Q259 44 275 119",id===4?gold:id===23?lavender:"#f5cddd",id===23?10:7);if(id===3)for(let i=0;i<13;i++){let a=Math.PI+i*Math.PI/12;pearl(c,180+Math.cos(a)*94,120+Math.sin(a)*79,4)}return}
  if(id===5){for(let i=0;i<7;i++){let a=Math.PI+i*Math.PI/6;flower(c,180+Math.cos(a)*88,106+Math.sin(a)*62,10,accent[i])}return}
@@ -218,6 +297,14 @@ function drawAccessory(c,id){if(id<0)return;const x=245,y=86,col=accent[id%8];
  let kind=({6:"flower",7:"flower",8:"star",9:"heart",10:"moon",11:"butterfly",15:"cherry",17:"leaf",21:"flower"})[id];motif(c,kind,x,y,15,id===6?white:id===7?pink:id===10?gold:id===17?mint:col)
 }
 function drawNecklace(c,id){if(id<0)return;const col=accent[id%8],metal=id===2?silver:gold;let cy=id===3||id===4?330:355;
+ if(id>=24){line(c,"M128 330 Q180 380 232 330",id===27?silver:gold,2.7);
+  if(id===24){jewel(c,180,365,13,"#69cee7");pearl(c,180,353,3)}
+  else if(id===25)for(let i=-1;i<=1;i++)heart(c,180+i*20,365-Math.abs(i)*7,i===0?10:7,"#ed88ad");
+  else if(id===26)for(let i=-2;i<=2;i++)flower(c,180+i*17,358-Math.abs(i)*4,7,"#f7cd69","#a47743");
+  else if(id===27)for(let i=-2;i<=2;i++)star(c,180+i*17,358-Math.abs(i)*4,7,silver);
+  else if(id===28)for(let i=-3;i<=3;i++)jewel(c,180+i*13,355-Math.abs(i)*3,7,"#55ba91");
+  else{moon(c,180,365,12,"#f4d58e");star(c,154,353,7,gold);star(c,206,353,7,gold)}return;
+ }
  if(id===0||id===19){for(let k=0;k<15;k++){let t=k/14,x=130+t*100,y=331+Math.sin(t*Math.PI)*(id===19?27:24);pearl(c,x,y,4.3);if(id===19)pearl(c,x,y+11,3.6)}return}
  if(id===3||id===4){line(c,"M132 326 Q180 352 228 326",id===3?pink:lavender,10);jewel(c,180,339,5,white);return}
  line(c,`M128 330 Q180 ${cy+28} 232 330`,metal,2.8);if([1,2].includes(id)){for(let i=0;i<11;i++){let t=i/10;ellipse(c,130+t*100,330+Math.sin(t*Math.PI)*25,2.8,1.8,null,metal,.8)}return}
@@ -237,6 +324,7 @@ const headers={apikey:SUPABASE_KEY,"Content-Type":"application/json"};
 const $=id=>document.getElementById(id);
 let look={...defaultLook},current="face",saving=false,loading=false,loadNumber=0;
 const gallerySlots=16;
+let deleting=false;
 const dateFormat=new Intl.DateTimeFormat("en-SG",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Singapore"});
 function activeCategory(){return categories.find(cat=>cat.key===current)}
 function make(tag,cls,text){let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
@@ -271,9 +359,24 @@ $("surprise").onclick=()=>{for(const cat of categories)look[cat.key]=Math.floor(
 $("download").onclick=()=>{const pic=document.createElement("canvas");pic.width=720;pic.height=920;const c=pic.getContext("2d");draw(pic,look);c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="destination-over";c.fillStyle="#fce8f2";c.fillRect(0,0,pic.width,pic.height);pic.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="little-glow-look.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},"image/png")};
 function renderGallery(rows){const grid=$("gallery-grid");grid.replaceChildren();const safe=rows.map(row=>({row,look:validLook(row)})).filter(x=>x.look).slice(0,gallerySlots);
  for(let i=0;i<gallerySlots;i++){if(!safe[i]){const el=make("div","gallery-card empty");el.append(make("span","empty-mark","✧"),make("small","","Empty"));grid.append(el);continue}
-  const {row,look:record}=safe[i],b=make("button","gallery-card");b.type="button";const pic=make("canvas");pic.width=360;pic.height=460;pic.setAttribute("aria-hidden","true");draw(pic,record);const day=Number.isFinite(Date.parse(row.created_at))?dateFormat.format(new Date(row.created_at)):"Unknown date";b.append(pic,make("strong","",String(row.designer)),make("small","",day));b.setAttribute("aria-label",String(row.designer)+" · "+day+" · Try this look");b.onclick=()=>{look={...record};current="face";renderAll();document.getElementById("studio").scrollIntoView({behavior:"smooth"});$("save-status").textContent=""};grid.append(b)
+  const {row,look:record}=safe[i],card=make("div","gallery-card"),b=make("button","gallery-open");b.type="button";const pic=make("canvas");pic.width=360;pic.height=460;pic.setAttribute("aria-hidden","true");draw(pic,record);const day=Number.isFinite(Date.parse(row.created_at))?dateFormat.format(new Date(row.created_at)):"Unknown date";b.append(pic,make("strong","",String(row.designer)),make("small","",day));b.setAttribute("aria-label",String(row.designer)+" · "+day+" · Try this look");b.onclick=()=>{look={...record};current="face";renderAll();document.getElementById("studio").scrollIntoView({behavior:"smooth"});$("save-status").textContent=""};
+  const remove=make("button","gallery-delete","Remove look");remove.type="button";remove.setAttribute("aria-label","Remove saved look by "+String(row.designer)+" from "+day);remove.onclick=()=>deleteLook(row,remove);card.append(b,remove);grid.append(card);
+
  }
  $("gallery-count").textContent=safe.length+"/16";$("nav-count").textContent=safe.length+"/16";
+}
+async function deleteLook(row,button){
+ if(deleting||!row.id)return;
+ if(!window.confirm("Remove this saved look by "+String(row.designer)+" from the shared gallery? This cannot be undone."))return;
+ deleting=true;button.disabled=true;button.textContent="Removing…";
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/rpc/remove_makeover_look",{method:"POST",headers,body:JSON.stringify({look_id:row.id})});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const removed=await r.json();if(typeof removed!=="boolean")throw Error("Unexpected response");
+  const ok=await loadGallery();
+  $("gallery-status").textContent=ok?(removed?"Look removed.":"That look was already removed."):"Look updated. Tap Refresh to reload the gallery.";
+ }catch(e){$("gallery-status").textContent="Couldn't remove this look. Please try again.";console.error("Gallery removal:",e)}
+ finally{deleting=false;button.disabled=false;button.textContent="Remove look"}
 }
 async function loadGallery(){const n=++loadNumber;$("gallery-status").textContent="Loading looks…";$("refresh").disabled=true;loading=true;
  try {const r=await fetch(endpoint+"?select=id,created_at,designer,"+fields.join(",")+"&order=created_at.desc,id.desc&limit=16",{headers,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const rows=await r.json();if(n!==loadNumber)return false;if(!Array.isArray(rows))throw Error("Unexpected response");renderGallery(rows);$("gallery-status").textContent=rows.length?"":"No saved looks yet. Be the first to save one!";return true}
